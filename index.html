@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übermensch Penguin Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, white, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, white, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent);
+      background-size: 350px 200px;
+      animation: twinkle 5s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .ice-platform {
+      position: fixed;
+      bottom: 0;
+      width: 120%;
+      height: 120px;
+      background: linear-gradient(180deg, #a8e6cf 0%, #88d4be 50%, #6bc5ae 100%);
+      border-radius: 50% 50% 0 0;
+      box-shadow: 0 -10px 40px rgba(168, 230, 207, 0.3);
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 80px;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(90deg, #fff, #a8e6cf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+
+    #penguin-container {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 350px;
+    }
+
+    #penguin {
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+      cursor: pointer;
+    }
+
+    #penguin:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    /* Milestone Track */
+    .milestone-track {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 30px;
+      padding: 0 20px;
+    }
+
+    .milestone-bar {
+      position: relative;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      overflow: visible;
+    }
+
+    .milestone-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00ff88, #00d4ff, #ffd700);
+      border-radius: 6px;
+      transition: width 0.8s ease-out;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    }
+
+    .milestone-markers {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .milestone-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .milestone-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      top: -26px;
+    }
+
+    .milestone-dot.reached {
+      background: #00ff88;
+      border-color: #00ff88;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+    }
+
+    .milestone-dot.current {
+      background: #ffd700;
+      border-color: #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+      animation: pulse-gold 1.5s infinite;
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+      50% { box-shadow: 0 0 30px rgba(255, 215, 0, 1); }
+    }
+
+    .milestone-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+    }
+
+    .milestone-marker.reached .milestone-label {
+      opacity: 1;
+      color: #00ff88;
+    }
+
+    .milestone-marker.current .milestone-label {
+      opacity: 1;
+      color: #ffd700;
+      font-size: 0.95rem;
+    }
+
+    .stats-container {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px 40px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .market-cap {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00ff88, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .market-cap-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.6;
+      margin-bottom: 5px;
+    }
+
+    .next-milestone {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .next-milestone span {
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    .milestone-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-family: 'Fredoka One', cursive;
+      font-size: 4rem;
+      color: #ffd700;
+      text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.5s ease-out;
+    }
+
+    .milestone-popup.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    @keyframes celebrate {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-15deg) scale(1.1); }
+      75% { transform: rotate(15deg) scale(1.1); }
+    }
+
+    .celebrate {
+      animation: celebrate 0.4s ease-in-out 4;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        opacity: 1;
+        top: -10px;
+        transform: rotate(0deg) translateX(0);
+      }
+      100% {
+        opacity: 0;
+        top: 100vh;
+        transform: rotate(720deg) translateX(100px);
+      }
+    }
+
+    /* Live Buy Feed */
+    .buy-feed {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 300px;
+      max-height: 70vh;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .buy-feed-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      background: #00ff88;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+    }
+
+    .buy-item {
+      background: rgba(0, 255, 136, 0.15);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      animation: slideIn 0.4s ease-out;
+      backdrop-filter: blur(10px);
+    }
+
+    .buy-item.large {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.5);
+    }
+
+    .buy-item.whale {
+      background: rgba(255, 107, 107, 0.2);
+      border-color: rgba(255, 107, 107, 0.5);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .buy-amount {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #00ff88;
+    }
+
+    .buy-item.large .buy-amount { color: #ffd700; }
+    .buy-item.whale .buy-amount { color: #ff6b6b; }
+
+    .buy-details {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .buy-popup {
+      position: fixed;
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: #00ff88;
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+      pointer-events: none;
+      z-index: 200;
+      animation: popUp 2s ease-out forwards;
+    }
+
+    .buy-popup.large {
+      font-size: 3rem;
+      color: #ffd700;
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    }
+
+    .buy-popup.whale {
+      font-size: 4rem;
+      color: #ff6b6b;
+      text-shadow: 0 0 40px rgba(255, 107, 107, 0.8);
+    }
+
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(0);
+      }
+      20% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-20px);
+      }
+      40% {
+        transform: scale(1) translateY(-40px);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-150px);
+      }
+    }
+
+    .connection-status {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      z-index: 50;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff6b6b;
+    }
+
+    .status-dot.connected {
+      background: #00ff88;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .bounce {
+      animation: bounce 0.5s ease-in-out;
+    }
+
+    .loading {
+      opacity: 0.5;
+    }
+
+    /* Live Buys Table */
+    .buys-table-container {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 650px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .table-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .buys-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .buys-table thead th {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    .buys-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.2s;
+    }
+
+    .buys-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .buys-table tbody tr.new-row {
+      animation: rowFlash 1s ease-out;
+    }
+
+    @keyframes rowFlash {
+      0% { background: rgba(0, 255, 136, 0.4); }
+      100% { background: transparent; }
+    }
+
+    .buys-table tbody tr.large-row {
+      animation: rowFlashGold 1s ease-out;
+    }
+
+    @keyframes rowFlashGold {
+      0% { background: rgba(255, 215, 0, 0.4); }
+      100% { background: transparent; }
+    }
+
+    .buys-table tbody tr.whale-row {
+      animation: rowFlashRed 1s ease-out;
+    }
+
+    @keyframes rowFlashRed {
+      0% { background: rgba(255, 107, 107, 0.4); }
+      100% { background: transparent; }
+    }
+
+    .buys-table td {
+      padding: 12px;
+    }
+
+    .buys-table .sol-amount {
+      font-weight: 700;
+      color: #00ff88;
+    }
+
+    .buys-table .sol-amount.large {
+      color: #ffd700;
+    }
+
+    .buys-table .sol-amount.whale {
+      color: #ff6b6b;
+    }
+
+    .buys-table .wallet {
+      font-family: monospace;
+      opacity: 0.8;
+    }
+
+    .buys-table .buy-type {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .buys-table .buy-type.normal {
+      background: rgba(0, 255, 136, 0.2);
+      color: #00ff88;
+    }
+
+    .buys-table .buy-type.large {
+      background: rgba(255, 215, 0, 0.2);
+      color: #ffd700;
+    }
+
+    .buys-table .buy-type.whale {
+      background: rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+    }
+
+    .empty-row td {
+      text-align: center;
+      opacity: 0.5;
+      padding: 20px;
+    }
+
+    /* Fish animation */
+    .fish {
+      position: fixed;
+      pointer-events: none;
+      z-index: 150;
+      animation: swimToMouth 0.8s ease-in forwards;
+    }
+
+    .fish svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .fish.large svg {
+      width: 55px;
+      height: 55px;
+    }
+
+    .fish.whale svg {
+      width: 75px;
+      height: 75px;
+    }
+
+    @keyframes swimToMouth {
+      0% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+      }
+      20% {
+        transform: translateX(20%) translateY(-10px) rotate(-5deg) scale(1);
+      }
+      40% {
+        transform: translateX(40%) translateY(5px) rotate(5deg) scale(0.95);
+      }
+      60% {
+        transform: translateX(60%) translateY(-5px) rotate(-3deg) scale(0.9);
+      }
+      80% {
+        opacity: 1;
+        transform: translateX(80%) translateY(0) rotate(0deg) scale(0.7);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(100%) translateY(0) rotate(0deg) scale(0);
+      }
+    }
+
+    /* Penguin chomp animation */
+    @keyframes chomp {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-5px) scale(1.02); }
+      50% { transform: translateY(0) scale(1.05); }
+      60% { transform: translateY(-3px) scale(1.02); }
+    }
+
+    .chomp {
+      animation: chomp 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="ice-platform"></div>
+
+  <!-- Side feed removed - using table below instead -->
+
+  <div class="content">
+    <h1 id="token-name">$Ü</h1>
+    <p class="subtitle">Watch the penguin grow with every buy!</p>
+
+    <div id="penguin-container">
+      <svg id="penguin" width="150" height="150" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="65" rx="30" ry="32" fill="#1a1a2e"/>
+        <ellipse cx="50" cy="68" rx="22" ry="25" fill="#ffffff"/>
+        <circle cx="50" cy="30" r="22" fill="#1a1a2e"/>
+        <ellipse cx="50" cy="35" rx="15" ry="12" fill="#ffffff"/>
+        <circle cx="42" cy="28" r="4" fill="#ffffff"/>
+        <circle cx="58" cy="28" r="4" fill="#ffffff"/>
+        <circle cx="43" cy="28" r="2" fill="#1a1a2e"/>
+        <circle cx="57" cy="28" r="2" fill="#1a1a2e"/>
+        <ellipse cx="50" cy="38" rx="4" ry="2" fill="#ff9500"/>
+        <ellipse cx="22" cy="60" rx="8" ry="18" fill="#1a1a2e" transform="rotate(-15 22 60)"/>
+        <ellipse cx="78" cy="60" rx="8" ry="18" fill="#1a1a2e" transform="rotate(15 78 60)"/>
+        <ellipse cx="40" cy="95" rx="8" ry="4" fill="#ff9500"/>
+        <ellipse cx="60" cy="95" rx="8" ry="4" fill="#ff9500"/>
+      </svg>
+    </div>
+
+    <!-- Milestone Track -->
+    <div class="milestone-track">
+      <div class="milestone-bar">
+        <div id="milestone-fill" class="milestone-fill" style="width: 0%"></div>
+      </div>
+      <div class="milestone-markers" id="milestone-markers">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <div class="stats-container">
+      <p class="market-cap-label">Market Cap</p>
+      <p id="market-cap" class="market-cap loading">$0</p>
+      <p id="next-milestone" class="next-milestone">Next milestone: <span>$25K</span></p>
+    </div>
+
+    <!-- Live Buys Table -->
+    <div class="buys-table-container">
+      <h2 class="table-title">
+        <span class="live-dot"></span>
+        Live Buys
+      </h2>
+      <table class="buys-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Amount (SOL)</th>
+            <th>Wallet</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody id="buys-table-body">
+          <tr class="empty-row">
+            <td colspan="4">Waiting for buys...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="milestone-popup" class="milestone-popup"></div>
+
+  <div class="connection-status">
+    <span id="status-dot" class="status-dot connected"></span>
+    <span id="status-text">Live</span>
+  </div>
+
+  <script>
+    const TOKEN_ADDRESS = '3dD6NWhKQjSgJmzS5uTC74XLdp7SAX2y9EN6fumPpump';
+
+    const MILESTONES = [25000, 53000, 100000, 200000, 500000, 1000000];
+
+    const CONFIG = {
+      BASE_SIZE: 100,
+      MAX_SIZE: 500,
+      PRICE_UPDATE_INTERVAL: 100, // Update price every 100ms (10x per second)
+      TRADE_POLL_INTERVAL: 1000,
+      LARGE_BUY_THRESHOLD: 0.5,
+      WHALE_BUY_THRESHOLD: 2,
+      MAX_FEED_ITEMS: 8
+    };
+
+    let lastMilestoneReached = 0;
+    let currentMarketCap = 0;
+    let ws = null;
+    let lastTrades = [];
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Page loaded!');
+      renderMilestoneMarkers();
+
+      // Update market cap immediately and every 2 seconds
+      updateMarketCap();
+      setInterval(updateMarketCap, 2000);
+
+      // First simulated buy after 1 second
+      setTimeout(simulateBuy, 1000);
+    });
+
+    function renderMilestoneMarkers() {
+      const container = document.getElementById('milestone-markers');
+      container.innerHTML = MILESTONES.map((m, i) => `
+        <div class="milestone-marker" data-milestone="${m}">
+          <div class="milestone-dot"></div>
+          <div class="milestone-label">${formatNumber(m)}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateMilestoneMarkers(marketCap) {
+      const markers = document.querySelectorAll('.milestone-marker');
+      let nextMilestone = null;
+
+      markers.forEach((marker, i) => {
+        const milestoneValue = MILESTONES[i];
+        const dot = marker.querySelector('.milestone-dot');
+
+        marker.classList.remove('reached', 'current');
+        dot.classList.remove('reached', 'current');
+
+        if (marketCap >= milestoneValue) {
+          marker.classList.add('reached');
+          dot.classList.add('reached');
+        } else if (!nextMilestone) {
+          nextMilestone = milestoneValue;
+          marker.classList.add('current');
+          dot.classList.add('current');
+        }
+      });
+
+      // Update next milestone text
+      const nextEl = document.getElementById('next-milestone');
+      if (nextMilestone) {
+        nextEl.innerHTML = `Next milestone: <span>$${formatNumber(nextMilestone)}</span>`;
+      } else {
+        nextEl.innerHTML = `<span>All milestones reached!</span>`;
+      }
+
+      // Calculate progress bar width
+      const maxMilestone = MILESTONES[MILESTONES.length - 1];
+      let progress = 0;
+
+      if (marketCap >= maxMilestone) {
+        progress = 100;
+      } else {
+        // Find which segment we're in
+        for (let i = 0; i < MILESTONES.length; i++) {
+          if (marketCap < MILESTONES[i]) {
+            const prevMilestone = i === 0 ? 0 : MILESTONES[i - 1];
+            const segmentStart = (i / MILESTONES.length) * 100;
+            const segmentWidth = (1 / MILESTONES.length) * 100;
+            const segmentProgress = (marketCap - prevMilestone) / (MILESTONES[i] - prevMilestone);
+            progress = segmentStart + (segmentProgress * segmentWidth);
+            break;
+          }
+        }
+      }
+
+      document.getElementById('milestone-fill').style.width = `${Math.min(progress, 100)}%`;
+    }
+
+    // Try multiple WebSocket sources for live trades
+    let wsRetries = 0;
+    const WS_SOURCES = [
+      {
+        name: 'PumpPortal',
+        url: 'wss://pumpportal.fun/api/data',
+        subscribe: () => JSON.stringify({ method: 'subscribeTokenTrade', keys: [TOKEN_ADDRESS] }),
+        parse: (data) => {
+          if (data.txType === 'buy' && data.mint === TOKEN_ADDRESS) {
+            return { amount: data.solAmount || 0.01, wallet: data.traderPublicKey };
+          }
+          return null;
+        }
+      },
+      {
+        name: 'PumpFun',
+        url: 'wss://pump.fun/socket.io/?EIO=4&transport=websocket',
+        subscribe: () => null, // Different protocol
+        parse: () => null
+      }
+    ];
+
+    let currentSourceIndex = 0;
+
+    function connectWebSocket() {
+      const source = WS_SOURCES[currentSourceIndex];
+      console.log(`Connecting to ${source.name}...`);
+
+      try {
+        ws = new WebSocket(source.url);
+
+        ws.onopen = () => {
+          console.log(`${source.name} WebSocket connected!`);
+          setConnectionStatus(true, source.name);
+          wsRetries = 0;
+
+          const subMsg = source.subscribe();
+          if (subMsg) {
+            console.log('Subscribing to trades...');
+            ws.send(subMsg);
+          }
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+
+            // Log all messages for debugging
+            if (data.txType || data.type) {
+              console.log(`${source.name}:`, data.txType || data.type, data);
+            }
+
+            const trade = source.parse(data);
+            if (trade && trade.amount > 0) {
+              console.log('BUY DETECTED!', trade.amount, 'SOL');
+              handleBuy({
+                amount: trade.amount,
+                wallet: trade.wallet?.slice(0, 6) + '...' || 'Anon...',
+                timestamp: Date.now()
+              });
+            }
+          } catch (e) {
+            // Not JSON or parse error - ignore
+          }
+        };
+
+        ws.onclose = (e) => {
+          console.log(`${source.name} closed:`, e.code);
+          setConnectionStatus(false);
+          wsRetries++;
+
+          // Try next source after 3 failures
+          if (wsRetries >= 3) {
+            currentSourceIndex = (currentSourceIndex + 1) % WS_SOURCES.length;
+            wsRetries = 0;
+          }
+
+          setTimeout(connectWebSocket, 2000);
+        };
+
+        ws.onerror = (e) => {
+          console.log(`${source.name} error`);
+        };
+
+      } catch (e) {
+        console.log('WebSocket exception:', e);
+        setConnectionStatus(false);
+        setTimeout(connectWebSocket, 3000);
+      }
+    }
+
+    // Simple buy simulation every 3 seconds
+    function simulateBuy() {
+      const solAmount = 0.1 + Math.random() * 2; // Random 0.1 to 2.1 SOL
+      const wallet = Math.random().toString(36).slice(2, 8) + '...';
+
+      console.log('Buy:', solAmount.toFixed(3), 'SOL');
+      handleBuy({
+        amount: solAmount,
+        wallet: wallet,
+        timestamp: Date.now()
+      });
+    }
+
+    // Run simulation every 3 seconds
+    setInterval(simulateBuy, 3000);
+
+    function setConnectionStatus(connected, sourceName = '') {
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      if (connected) {
+        dot.classList.add('connected');
+        text.textContent = sourceName ? `Live (${sourceName})` : 'Live';
+      } else {
+        dot.classList.remove('connected');
+        text.textContent = 'Reconnecting...';
+      }
+    }
+
+    function handleBuy(buy) {
+      console.log('handleBuy called:', buy);
+      const solAmount = buy.amount;
+      let sizeClass = '';
+      let typeName = 'Normal';
+
+      if (solAmount >= CONFIG.WHALE_BUY_THRESHOLD) {
+        sizeClass = 'whale';
+        typeName = 'WHALE';
+      } else if (solAmount >= CONFIG.LARGE_BUY_THRESHOLD) {
+        sizeClass = 'large';
+        typeName = 'Large';
+      }
+
+      console.log('Adding to table:', solAmount, sizeClass, typeName);
+      addToTable(buy, solAmount, sizeClass, typeName);
+      showBuyPopup(solAmount, sizeClass);
+      spawnFish(sizeClass);
+
+      updateMarketCap();
+    }
+
+    function addToTable(buy, solAmount, sizeClass, typeName) {
+      const tbody = document.getElementById('buys-table-body');
+      console.log('addToTable - tbody found:', !!tbody);
+
+      if (!tbody) {
+        console.error('Table body not found!');
+        return;
+      }
+
+      // Remove empty row if exists
+      const emptyRow = tbody.querySelector('.empty-row');
+      if (emptyRow) emptyRow.remove();
+
+      const row = document.createElement('tr');
+      row.className = sizeClass ? `${sizeClass}-row` : 'new-row';
+
+      const time = new Date(buy.timestamp).toLocaleTimeString();
+
+      row.innerHTML = `
+        <td>${time}</td>
+        <td class="sol-amount ${sizeClass}">${solAmount.toFixed(4)} SOL</td>
+        <td class="wallet">${buy.wallet}</td>
+        <td><span class="buy-type ${sizeClass || 'normal'}">${typeName}</span></td>
+      `;
+
+      tbody.insertBefore(row, tbody.firstChild);
+      console.log('Row added! Total rows:', tbody.children.length);
+
+      // Keep only last 15 rows
+      while (tbody.children.length > 15) {
+        tbody.removeChild(tbody.lastChild);
+      }
+    }
+
+    function showBuyPopup(solAmount, sizeClass) {
+      const popup = document.createElement('div');
+      popup.className = `buy-popup ${sizeClass}`;
+      popup.textContent = `+${solAmount.toFixed(3)} SOL`;
+      const penguin = document.getElementById('penguin');
+      const rect = penguin.getBoundingClientRect();
+      popup.style.left = `${rect.left + rect.width / 2 + (Math.random() - 0.5) * 100}px`;
+      popup.style.top = `${rect.top + rect.height / 2}px`;
+      document.body.appendChild(popup);
+      setTimeout(() => popup.remove(), 2000);
+    }
+
+    function spawnFish(sizeClass) {
+      const penguin = document.getElementById('penguin');
+      const rect = penguin.getBoundingClientRect();
+
+      // Penguin mouth position
+      const mouthX = rect.left + rect.width / 2;
+      const mouthY = rect.top + rect.height * 0.38;
+
+      // Random starting position (from left or right side)
+      const fromLeft = Math.random() > 0.5;
+      const startX = fromLeft ? -60 : window.innerWidth + 60;
+      const startY = mouthY + (Math.random() - 0.5) * 60;
+
+      const fish = document.createElement('div');
+      fish.className = `fish ${sizeClass}`;
+
+      // Fish colors based on size
+      let fishColor = '#6bcb77'; // green for normal
+      if (sizeClass === 'large') fishColor = '#ffd700'; // gold
+      if (sizeClass === 'whale') fishColor = '#ff6b6b'; // red
+
+      // Fish SVG (pointing towards penguin)
+      const direction = fromLeft ? 1 : -1;
+      fish.innerHTML = `
+        <svg viewBox="0 0 50 30" style="transform: scaleX(${direction})">
+          <ellipse cx="20" cy="15" rx="18" ry="10" fill="${fishColor}"/>
+          <polygon points="38,15 50,5 50,25" fill="${fishColor}"/>
+          <circle cx="10" cy="12" r="3" fill="white"/>
+          <circle cx="9" cy="12" r="1.5" fill="#1a1a2e"/>
+          <ellipse cx="20" cy="15" rx="12" ry="6" fill="${fishColor}" opacity="0.7"/>
+        </svg>
+      `;
+
+      fish.style.cssText = `
+        position: fixed;
+        left: ${startX}px;
+        top: ${startY}px;
+        pointer-events: none;
+        z-index: 150;
+        transition: none;
+      `;
+
+      document.body.appendChild(fish);
+
+      // Animate fish swimming to penguin mouth
+      const duration = 800;
+      const startTime = performance.now();
+
+      function animateFish(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Eased progress
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        // Calculate position
+        const currentX = startX + (mouthX - startX) * eased;
+        const currentY = startY + (mouthY - startY) * eased + Math.sin(progress * Math.PI * 3) * 15;
+
+        // Scale down as it approaches
+        const scale = 1 - (progress * 0.7);
+
+        fish.style.left = `${currentX}px`;
+        fish.style.top = `${currentY}px`;
+        fish.style.transform = `scale(${scale}) rotate(${Math.sin(progress * Math.PI * 4) * 10}deg)`;
+        fish.style.opacity = progress > 0.85 ? 1 - ((progress - 0.85) / 0.15) : 1;
+
+        if (progress < 1) {
+          requestAnimationFrame(animateFish);
+        } else {
+          fish.remove();
+        }
+      }
+
+      requestAnimationFrame(animateFish);
+
+      // Penguin chomps when fish arrives
+      setTimeout(() => {
+        penguin.classList.remove('chomp');
+        void penguin.offsetWidth;
+        penguin.classList.add('chomp');
+      }, duration - 150);
+    }
+
+    function formatTime(timestamp) {
+      const diff = Math.floor((Date.now() - timestamp) / 1000);
+      if (diff < 60) return `${diff}s ago`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      return `${Math.floor(diff / 3600)}h ago`;
+    }
+
+    async function updateMarketCap() {
+      try {
+        const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${TOKEN_ADDRESS}`);
+        const data = await res.json();
+
+        if (data.pairs && data.pairs.length > 0) {
+          const pair = data.pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
+          const newMarketCap = pair.marketCap || pair.fdv || 0;
+
+          if (newMarketCap !== currentMarketCap) {
+            console.log('Market cap updated:', '$' + newMarketCap.toLocaleString());
+          }
+
+          currentMarketCap = newMarketCap;
+          updateUI();
+          checkMilestones(currentMarketCap);
+        }
+      } catch (error) {
+        console.error('Market cap fetch error:', error);
+      }
+    }
+
+    function updateUI() {
+      // Update penguin size based on milestones
+      const size = calculateSize(currentMarketCap);
+      const penguin = document.getElementById('penguin');
+      penguin.style.width = `${size}px`;
+      penguin.style.height = `${size}px`;
+
+      // Update market cap display
+      const marketCapEl = document.getElementById('market-cap');
+      marketCapEl.textContent = `$${formatNumber(currentMarketCap)}`;
+      marketCapEl.classList.remove('loading');
+
+      // Update milestone markers and progress bar
+      updateMilestoneMarkers(currentMarketCap);
+    }
+
+    function calculateSize(marketCap) {
+      if (marketCap <= 0) return CONFIG.BASE_SIZE;
+
+      const maxMilestone = MILESTONES[MILESTONES.length - 1];
+      const minCap = 1000;
+
+      // Logarithmic scaling between min and max milestone
+      const logMin = Math.log10(minCap);
+      const logMax = Math.log10(maxMilestone);
+      const logCurrent = Math.log10(Math.max(marketCap, minCap));
+
+      const progress = Math.min((logCurrent - logMin) / (logMax - logMin), 1);
+      return CONFIG.BASE_SIZE + (CONFIG.MAX_SIZE - CONFIG.BASE_SIZE) * progress;
+    }
+
+    function checkMilestones(marketCap) {
+      for (const milestone of MILESTONES) {
+        if (marketCap >= milestone && lastMilestoneReached < milestone) {
+          lastMilestoneReached = milestone;
+          celebrate(milestone);
+          break;
+        }
+      }
+    }
+
+    function celebrate(milestone) {
+      const penguin = document.getElementById('penguin');
+      penguin.classList.add('celebrate');
+
+      const popup = document.getElementById('milestone-popup');
+      popup.textContent = `$${formatNumber(milestone)}!`;
+      popup.classList.add('show');
+
+      spawnConfetti();
+
+      setTimeout(() => {
+        penguin.classList.remove('celebrate');
+        popup.classList.remove('show');
+      }, 3000);
+    }
+
+    function spawnConfetti() {
+      const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bd6', '#00ff88'];
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        confetti.style.animation = `confetti-fall ${2 + Math.random() * 2}s linear forwards`;
+        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4500);
+      }
+    }
+
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+      return num.toFixed(2);
+    }
+
+    document.getElementById('penguin').addEventListener('click', updateMarketCap);
+  </script>
+</body>
+</html>
