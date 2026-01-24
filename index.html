@@ -440,51 +440,6 @@
       opacity: 0.5;
     }
 
-    /* CA Input */
-    .ca-input-container {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .ca-input-container input {
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      font-size: 0.9rem;
-      width: 320px;
-      outline: none;
-    }
-
-    .ca-input-container input::placeholder {
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    .ca-input-container input:focus {
-      border-color: #00ff88;
-    }
-
-    .ca-input-container button {
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(90deg, #00ff88, #00d4ff);
-      color: #1a1a2e;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .ca-input-container button:hover {
-      transform: scale(1.05);
-    }
-
-    .ca-input-container.hidden {
-      display: none;
-    }
-
     /* Live Buys Table */
     .buys-table-container {
       margin-top: 30px;
@@ -679,12 +634,6 @@
     <h1 id="token-name">Hungry Penguin</h1>
     <p class="subtitle">Watch the penguin grow with every buy!</p>
 
-    <!-- CA Input -->
-    <div id="ca-input" class="ca-input-container">
-      <input type="text" id="token-input" placeholder="Enter token CA..." />
-      <button id="track-btn">Track</button>
-    </div>
-
     <div id="penguin-container">
       <svg id="penguin" width="150" height="150" viewBox="0 0 100 100">
         <ellipse cx="50" cy="65" rx="30" ry="32" fill="#1a1a2e"/>
@@ -772,46 +721,12 @@
 
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
-      console.log('Page loaded!');
       renderMilestoneMarkers();
 
-      // Check if CA is in URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const caFromUrl = urlParams.get('ca');
-      if (caFromUrl) {
-        document.getElementById('token-input').value = caFromUrl;
-        startTracking(caFromUrl);
-      }
-    });
-
-    function startTracking(ca) {
-      TOKEN_ADDRESS = ca;
-      document.getElementById('ca-input').classList.add('hidden');
-
-      // Update market cap immediately and every 2 seconds
+      // Start tracking and simulation
       updateMarketCap();
       setInterval(updateMarketCap, 2000);
-
-      // First simulated buy after 1 second, then every 3 seconds
       setTimeout(simulateBuy, 1000);
-    }
-
-    // Track button click
-    document.getElementById('track-btn').addEventListener('click', () => {
-      const ca = document.getElementById('token-input').value.trim();
-      if (ca) {
-        startTracking(ca);
-      }
-    });
-
-    // Enter key to track
-    document.getElementById('token-input').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        const ca = document.getElementById('token-input').value.trim();
-        if (ca) {
-          startTracking(ca);
-        }
-      }
     });
 
     function renderMilestoneMarkers() {
