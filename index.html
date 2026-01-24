@@ -882,8 +882,10 @@
       }
     }
 
-    // Simple buy simulation every 3 seconds
+    // Simple buy simulation every 3 seconds (only when CA is set)
     function simulateBuy() {
+      if (!TOKEN_ADDRESS) return; // Don't simulate if no CA
+
       const solAmount = 0.1 + Math.random() * 2; // Random 0.1 to 2.1 SOL
       const wallet = Math.random().toString(36).slice(2, 8) + '...';
 
