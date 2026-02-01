@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hungry Penguin</title>
+  <title>WTF - Watch This Fly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,49 +16,69 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 30%, #2a4a6a 60%, #4a8a6a 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       font-family: 'Inter', sans-serif;
-      color: white;
+      color: #ffffff;
       overflow-x: hidden;
       position: relative;
       padding: 20px;
     }
 
-    .stars {
+    .sky-gradient {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 20px 30px, white, transparent),
-        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1px 1px at 90px 40px, white, transparent),
-        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
-        radial-gradient(1px 1px at 230px 80px, white, transparent),
-        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent);
-      background-size: 350px 200px;
-      animation: twinkle 5s ease-in-out infinite;
+      background: linear-gradient(180deg,
+        #0a0a20 0%,
+        #1a2a4a 20%,
+        #3a5a7a 40%,
+        #5a9aca 60%,
+        #8acaea 80%,
+        #aaeaaa 100%);
+      z-index: -1;
     }
 
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
+    .clouds {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .ice-platform {
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      filter: blur(10px);
+      animation: cloudDrift 30s linear infinite;
+    }
+
+    .cloud:nth-child(1) { width: 200px; height: 60px; top: 20%; left: -200px; animation-delay: 0s; }
+    .cloud:nth-child(2) { width: 150px; height: 45px; top: 35%; left: -150px; animation-delay: 8s; }
+    .cloud:nth-child(3) { width: 180px; height: 55px; top: 50%; left: -180px; animation-delay: 15s; }
+    .cloud:nth-child(4) { width: 120px; height: 40px; top: 65%; left: -120px; animation-delay: 22s; }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    .ground {
       position: fixed;
       bottom: 0;
       width: 120%;
-      height: 120px;
-      background: linear-gradient(180deg, #a8e6cf 0%, #88d4be 50%, #6bc5ae 100%);
+      height: 80px;
+      background: linear-gradient(180deg, #3a6a4a 0%, #2a5a3a 50%, #1a4a2a 100%);
       border-radius: 50% 50% 0 0;
-      box-shadow: 0 -10px 40px rgba(168, 230, 207, 0.3);
+      box-shadow: 0 -10px 40px rgba(0, 100, 50, 0.3);
     }
 
     .content {
@@ -68,41 +88,120 @@
       flex-direction: column;
       align-items: center;
       padding-bottom: 80px;
+      width: 100%;
     }
 
     h1 {
       font-family: 'Fredoka One', cursive;
-      font-size: 3rem;
-      margin-bottom: 10px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      background: linear-gradient(90deg, #fff, #a8e6cf);
+      font-size: 3.5rem;
+      margin-bottom: 5px;
+      text-shadow: 0 4px 20px rgba(0, 200, 100, 0.5);
+      background: linear-gradient(90deg, #00ff88, #88ffaa, #00ff88);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
     .subtitle {
-      font-size: 1rem;
-      opacity: 0.7;
+      font-size: 1.2rem;
+      opacity: 0.9;
       margin-bottom: 20px;
+      color: #88ffaa;
+      font-weight: 600;
+      letter-spacing: 2px;
     }
 
-    #penguin-container {
+    #fly-container {
       position: relative;
+      width: 100%;
+      height: 400px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      min-height: 350px;
+      perspective: 1000px;
     }
 
-    #penguin {
-      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+    .altitude-track {
+      position: absolute;
+      left: 50px;
+      top: 0;
+      bottom: 40px;
+      width: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+    }
+
+    .altitude-fill {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #00ff88, #88ffaa, #aaffcc);
+      border-radius: 2px;
+      transition: height 0.8s ease-out;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    }
+
+    .altitude-markers {
+      position: absolute;
+      left: 60px;
+      top: 0;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+    }
+
+    .altitude-marker {
+      font-size: 0.7rem;
+      opacity: 0.6;
+      color: #aaffcc;
+      transition: all 0.3s;
+    }
+
+    .altitude-marker.reached {
+      opacity: 1;
+      color: #00ff88;
+      font-weight: 700;
+    }
+
+    .altitude-marker.current {
+      opacity: 1;
+      color: #ffd700;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+
+    #fly-wrapper {
+      position: absolute;
+      bottom: 40px;
+      transition: bottom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #fly {
+      width: 120px;
+      height: 120px;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
       cursor: pointer;
+      animation: hover 2s ease-in-out infinite;
     }
 
-    #penguin:hover {
-      transform: scale(1.05) rotate(-2deg);
+    @keyframes hover {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+
+    #fly:hover {
+      animation-play-state: paused;
+      transform: scale(1.1);
+    }
+
+    .wing-buzz {
+      animation: wingBuzz 0.05s linear infinite !important;
+    }
+
+    @keyframes wingBuzz {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-2px) scaleY(0.9); }
     }
 
     /* Milestone Track */
@@ -116,14 +215,14 @@
     .milestone-bar {
       position: relative;
       height: 12px;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 6px;
       overflow: visible;
     }
 
     .milestone-fill {
       height: 100%;
-      background: linear-gradient(90deg, #00ff88, #00d4ff, #ffd700);
+      background: linear-gradient(90deg, #00ff88, #88ffaa, #ffd700);
       border-radius: 6px;
       transition: width 0.8s ease-out;
       box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
@@ -147,8 +246,8 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.3);
-      border: 3px solid rgba(255, 255, 255, 0.5);
+      background: rgba(0, 255, 136, 0.3);
+      border: 3px solid rgba(0, 255, 136, 0.5);
       margin-bottom: 8px;
       transition: all 0.3s ease;
       position: relative;
@@ -178,6 +277,7 @@
       font-weight: 600;
       opacity: 0.6;
       transition: all 0.3s ease;
+      color: #ffffff;
     }
 
     .milestone-marker.reached .milestone-label {
@@ -193,18 +293,19 @@
 
     .stats-container {
       margin-top: 30px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(0, 100, 50, 0.2);
       backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 25px 40px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(0, 255, 136, 0.3);
       text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
 
     .market-cap {
       font-size: 2.8rem;
       font-weight: 700;
-      background: linear-gradient(90deg, #00ff88, #00d4ff);
+      background: linear-gradient(90deg, #00ff88, #88ffaa, #00ff88);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -214,18 +315,31 @@
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      opacity: 0.6;
+      opacity: 0.7;
       margin-bottom: 5px;
+      color: #aaffcc;
+    }
+
+    .altitude-label {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: #88ffaa;
+    }
+
+    .altitude-label span {
+      font-weight: 700;
+      color: #ffd700;
     }
 
     .next-milestone {
       margin-top: 15px;
       font-size: 0.9rem;
-      opacity: 0.7;
+      opacity: 0.8;
+      color: #aaffcc;
     }
 
     .next-milestone span {
-      color: #ffd700;
+      color: #00ff88;
       font-weight: 700;
     }
 
@@ -233,30 +347,50 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) scale(0);
+      transform: translate(-50%, -50%) scale(0) rotateX(90deg);
       font-family: 'Fredoka One', cursive;
       font-size: 4rem;
       color: #ffd700;
-      text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+      text-shadow:
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 40px rgba(255, 215, 0, 0.6),
+        0 0 60px rgba(255, 215, 0, 0.4),
+        0 4px 0 #b8860b,
+        0 8px 0 #8b6914;
       pointer-events: none;
       z-index: 100;
       opacity: 0;
-      transition: all 0.5s ease-out;
+      perspective: 500px;
     }
 
     .milestone-popup.show {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 1;
+      animation: milestoneReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes milestoneReveal {
+      0% {
+        transform: translate(-50%, -50%) scale(0) rotateX(90deg);
+        opacity: 0;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.2) rotateX(-10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+        opacity: 1;
+      }
     }
 
     @keyframes celebrate {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-15deg) scale(1.1); }
-      75% { transform: rotate(15deg) scale(1.1); }
+      25% { transform: rotate(-15deg) scale(1.2); }
+      50% { transform: rotate(15deg) scale(1.3); }
+      75% { transform: rotate(-10deg) scale(1.2); }
     }
 
     .celebrate {
-      animation: celebrate 0.4s ease-in-out 4;
+      animation: celebrate 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 !important;
     }
 
     .confetti {
@@ -283,86 +417,6 @@
     }
 
     /* Live Buy Feed */
-    .buy-feed {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      width: 300px;
-      max-height: 70vh;
-      overflow: hidden;
-      z-index: 50;
-    }
-
-    .buy-feed-title {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .live-dot {
-      width: 10px;
-      height: 10px;
-      background: #00ff88;
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
-      50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
-    }
-
-    .buy-item {
-      background: rgba(0, 255, 136, 0.15);
-      border: 1px solid rgba(0, 255, 136, 0.3);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      animation: slideIn 0.4s ease-out;
-      backdrop-filter: blur(10px);
-    }
-
-    .buy-item.large {
-      background: rgba(255, 215, 0, 0.2);
-      border-color: rgba(255, 215, 0, 0.5);
-    }
-
-    .buy-item.whale {
-      background: rgba(255, 107, 107, 0.2);
-      border-color: rgba(255, 107, 107, 0.5);
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(100px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .buy-amount {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #00ff88;
-    }
-
-    .buy-item.large .buy-amount { color: #ffd700; }
-    .buy-item.whale .buy-amount { color: #ff6b6b; }
-
-    .buy-details {
-      font-size: 0.75rem;
-      opacity: 0.7;
-      margin-top: 4px;
-      display: flex;
-      justify-content: space-between;
-    }
-
     .buy-popup {
       position: fixed;
       font-family: 'Fredoka One', cursive;
@@ -412,8 +466,9 @@
       align-items: center;
       gap: 8px;
       font-size: 0.85rem;
-      opacity: 0.7;
+      opacity: 0.8;
       z-index: 50;
+      color: #aaffcc;
     }
 
     .status-dot {
@@ -427,15 +482,6 @@
       background: #00ff88;
     }
 
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-
-    .bounce {
-      animation: bounce 0.5s ease-in-out;
-    }
-
     .loading {
       opacity: 0.5;
     }
@@ -445,11 +491,12 @@
       margin-top: 30px;
       width: 100%;
       max-width: 650px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(0, 100, 50, 0.15);
       backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
 
     .table-title {
@@ -459,6 +506,20 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      color: #ffffff;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      background: #00ff88;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
     }
 
     .buys-table {
@@ -476,6 +537,7 @@
       font-size: 0.75rem;
       letter-spacing: 1px;
       opacity: 0.7;
+      color: #ffffff;
     }
 
     .buys-table tbody tr {
@@ -484,7 +546,7 @@
     }
 
     .buys-table tbody tr:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(0, 255, 136, 0.1);
     }
 
     .buys-table tbody tr.new-row {
@@ -516,6 +578,7 @@
 
     .buys-table td {
       padding: 12px;
+      color: #ffffff;
     }
 
     .buys-table .sol-amount {
@@ -564,92 +627,193 @@
       padding: 20px;
     }
 
-    /* Fish animation */
-    .fish {
+    /* Boost animation */
+    .boost-particle {
       position: fixed;
       pointer-events: none;
       z-index: 150;
-      animation: swimToMouth 0.8s ease-in forwards;
     }
 
-    .fish svg {
-      width: 40px;
-      height: 40px;
-    }
-
-    .fish.large svg {
-      width: 55px;
-      height: 55px;
-    }
-
-    .fish.whale svg {
-      width: 75px;
-      height: 75px;
-    }
-
-    @keyframes swimToMouth {
+    @keyframes boostTrail {
       0% {
         opacity: 1;
-        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
-      }
-      20% {
-        transform: translateX(20%) translateY(-10px) rotate(-5deg) scale(1);
-      }
-      40% {
-        transform: translateX(40%) translateY(5px) rotate(5deg) scale(0.95);
-      }
-      60% {
-        transform: translateX(60%) translateY(-5px) rotate(-3deg) scale(0.9);
-      }
-      80% {
-        opacity: 1;
-        transform: translateX(80%) translateY(0) rotate(0deg) scale(0.7);
+        transform: scale(1);
       }
       100% {
         opacity: 0;
-        transform: translateX(100%) translateY(0) rotate(0deg) scale(0);
+        transform: scale(0) translateY(50px);
       }
     }
 
-    /* Penguin chomp animation */
-    @keyframes chomp {
-      0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-5px) scale(1.02); }
-      50% { transform: translateY(0) scale(1.05); }
-      60% { transform: translateY(-3px) scale(1.02); }
+    /* Screen shake for whale buys */
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      10% { transform: translateX(-5px) rotate(-0.5deg); }
+      20% { transform: translateX(5px) rotate(0.5deg); }
+      30% { transform: translateX(-5px) rotate(-0.5deg); }
+      40% { transform: translateX(5px) rotate(0.5deg); }
+      50% { transform: translateX(-3px); }
+      60% { transform: translateX(3px); }
+      70% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+      90% { transform: translateX(-1px); }
     }
 
-    .chomp {
-      animation: chomp 0.5s ease-in-out;
+    .screen-shake {
+      animation: screenShake 0.5s ease-out;
+    }
+
+    /* Fly boost effect */
+    @keyframes flyBoost {
+      0% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-30px) rotate(-10deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+      75% { transform: translateY(-25px) rotate(-5deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    .boosting {
+      animation: flyBoost 0.6s ease-out !important;
+    }
+
+    /* Speed lines */
+    .speed-line {
+      position: fixed;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, #00ff88, transparent);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+    }
+
+    @keyframes speedLine {
+      0% { opacity: 0; transform: translateY(-100px); }
+      50% { opacity: 0.8; }
+      100% { opacity: 0; transform: translateY(100vh); }
     }
   </style>
 </head>
 <body>
-  <div class="stars"></div>
-  <div class="ice-platform"></div>
-
-  <!-- Side feed removed - using table below instead -->
+  <div class="sky-gradient"></div>
+  <div class="clouds">
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+  </div>
+  <div class="ground"></div>
 
   <div class="content">
-    <h1 id="token-name">$GrowThePenguin</h1>
-    <p class="subtitle">Watch the penguin grow with every buy!</p>
+    <h1 id="token-name">$WTF</h1>
+    <p class="subtitle">WATCH THIS FLY</p>
 
-    <div id="penguin-container">
-      <svg id="penguin" width="150" height="150" viewBox="0 0 100 100">
-        <ellipse cx="50" cy="65" rx="30" ry="32" fill="#1a1a2e"/>
-        <ellipse cx="50" cy="68" rx="22" ry="25" fill="#ffffff"/>
-        <circle cx="50" cy="30" r="22" fill="#1a1a2e"/>
-        <ellipse cx="50" cy="35" rx="15" ry="12" fill="#ffffff"/>
-        <circle cx="42" cy="28" r="4" fill="#ffffff"/>
-        <circle cx="58" cy="28" r="4" fill="#ffffff"/>
-        <circle cx="43" cy="28" r="2" fill="#1a1a2e"/>
-        <circle cx="57" cy="28" r="2" fill="#1a1a2e"/>
-        <ellipse cx="50" cy="38" rx="4" ry="2" fill="#ff9500"/>
-        <ellipse cx="22" cy="60" rx="8" ry="18" fill="#1a1a2e" transform="rotate(-15 22 60)"/>
-        <ellipse cx="78" cy="60" rx="8" ry="18" fill="#1a1a2e" transform="rotate(15 78 60)"/>
-        <ellipse cx="40" cy="95" rx="8" ry="4" fill="#ff9500"/>
-        <ellipse cx="60" cy="95" rx="8" ry="4" fill="#ff9500"/>
-      </svg>
+    <div id="fly-container">
+      <div class="altitude-track">
+        <div id="altitude-fill" class="altitude-fill" style="height: 0%"></div>
+      </div>
+      <div class="altitude-markers" id="altitude-markers">
+        <!-- Generated by JS -->
+      </div>
+
+      <div id="fly-wrapper">
+        <svg id="fly" viewBox="0 0 100 100">
+          <defs>
+            <!-- Body gradient -->
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a5a"/>
+              <stop offset="30%" style="stop-color:#3a3a4a"/>
+              <stop offset="70%" style="stop-color:#2a2a3a"/>
+              <stop offset="100%" style="stop-color:#1a1a2a"/>
+            </linearGradient>
+            <!-- Wing gradient -->
+            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(200,220,255,0.7)"/>
+              <stop offset="50%" style="stop-color:rgba(150,180,220,0.5)"/>
+              <stop offset="100%" style="stop-color:rgba(100,140,200,0.3)"/>
+            </linearGradient>
+            <!-- Eye gradient -->
+            <radialGradient id="eyeGrad" cx="30%" cy="30%">
+              <stop offset="0%" style="stop-color:#ff4444"/>
+              <stop offset="50%" style="stop-color:#cc0000"/>
+              <stop offset="100%" style="stop-color:#880000"/>
+            </radialGradient>
+            <!-- Highlight -->
+            <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:white;stop-opacity:0.4"/>
+              <stop offset="100%" style="stop-color:white;stop-opacity:0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Wings (behind body) -->
+          <g id="wings">
+            <!-- Left wing -->
+            <ellipse id="left-wing" cx="30" cy="35" rx="28" ry="12" fill="url(#wingGrad)" stroke="rgba(150,180,220,0.6)" stroke-width="1">
+              <animate attributeName="ry" values="12;8;12" dur="0.08s" repeatCount="indefinite"/>
+            </ellipse>
+            <!-- Right wing -->
+            <ellipse id="right-wing" cx="70" cy="35" rx="28" ry="12" fill="url(#wingGrad)" stroke="rgba(150,180,220,0.6)" stroke-width="1">
+              <animate attributeName="ry" values="12;8;12" dur="0.08s" repeatCount="indefinite"/>
+            </ellipse>
+            <!-- Wing veins -->
+            <path d="M 10 35 Q 30 30 45 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
+            <path d="M 15 35 Q 30 40 42 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
+            <path d="M 55 35 Q 70 30 90 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
+            <path d="M 58 35 Q 70 40 85 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
+          </g>
+
+          <!-- Body segments -->
+          <!-- Abdomen -->
+          <ellipse cx="50" cy="70" rx="18" ry="22" fill="url(#bodyGrad)"/>
+          <ellipse cx="50" cy="70" rx="14" ry="18" fill="#3a3a4a" opacity="0.5"/>
+          <!-- Abdomen stripes -->
+          <path d="M 35 62 Q 50 58 65 62" stroke="#2a2a3a" stroke-width="2" fill="none"/>
+          <path d="M 34 70 Q 50 66 66 70" stroke="#2a2a3a" stroke-width="2" fill="none"/>
+          <path d="M 35 78 Q 50 74 65 78" stroke="#2a2a3a" stroke-width="2" fill="none"/>
+
+          <!-- Thorax -->
+          <ellipse cx="50" cy="45" rx="16" ry="14" fill="url(#bodyGrad)"/>
+          <ellipse cx="45" cy="40" rx="6" ry="4" fill="url(#shineGrad)" opacity="0.4"/>
+
+          <!-- Head -->
+          <circle cx="50" cy="28" r="14" fill="url(#bodyGrad)"/>
+
+          <!-- Compound eyes -->
+          <ellipse cx="40" cy="24" rx="10" ry="11" fill="url(#eyeGrad)"/>
+          <ellipse cx="60" cy="24" rx="10" ry="11" fill="url(#eyeGrad)"/>
+          <!-- Eye highlights -->
+          <ellipse cx="36" cy="20" rx="4" ry="3" fill="white" opacity="0.6"/>
+          <ellipse cx="56" cy="20" rx="4" ry="3" fill="white" opacity="0.6"/>
+          <!-- Eye facets pattern -->
+          <circle cx="38" cy="26" r="1.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="42" cy="24" r="1.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="40" cy="28" r="1.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="58" cy="26" r="1.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="62" cy="24" r="1.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="60" cy="28" r="1.5" fill="rgba(0,0,0,0.3)"/>
+
+          <!-- Antennae -->
+          <path d="M 44 16 Q 40 8 38 4" stroke="#3a3a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M 56 16 Q 60 8 62 4" stroke="#3a3a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="38" cy="4" r="2" fill="#3a3a4a"/>
+          <circle cx="62" cy="4" r="2" fill="#3a3a4a"/>
+
+          <!-- Proboscis -->
+          <path d="M 50 35 Q 50 42 50 45" stroke="#2a2a3a" stroke-width="2" fill="none"/>
+
+          <!-- Legs -->
+          <g id="legs" stroke="#3a3a4a" stroke-width="1.5" fill="none">
+            <!-- Front legs -->
+            <path d="M 38 50 Q 25 55 20 65"/>
+            <path d="M 62 50 Q 75 55 80 65"/>
+            <!-- Middle legs -->
+            <path d="M 36 55 Q 20 62 15 75"/>
+            <path d="M 64 55 Q 80 62 85 75"/>
+            <!-- Back legs -->
+            <path d="M 38 65 Q 22 75 18 88"/>
+            <path d="M 62 65 Q 78 75 82 88"/>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <!-- Milestone Track -->
@@ -665,6 +829,7 @@
     <div class="stats-container">
       <p class="market-cap-label">Market Cap</p>
       <p id="market-cap" class="market-cap loading">$0</p>
+      <p id="altitude-display" class="altitude-label">Altitude: <span>0 ft</span></p>
       <p id="next-milestone" class="next-milestone">Next milestone: <span>$25K</span></p>
     </div>
 
@@ -700,14 +865,15 @@
   </div>
 
   <script>
-    let TOKEN_ADDRESS = '9VHsDo6dxBa1cE63gkarWF9jdNRefsDvznsNiBw5U1hc';
+    let TOKEN_ADDRESS = ''; // Set your token CA here
 
     const MILESTONES = [10000, 17000, 27000, 50000, 100000, 200000, 500000, 1000000];
+    const MAX_ALTITUDE = 50000; // Max altitude in "feet"
 
     const CONFIG = {
-      BASE_SIZE: 100,
-      MAX_SIZE: 500,
-      PRICE_UPDATE_INTERVAL: 100, // Update price every 100ms (10x per second)
+      MIN_ALTITUDE: 40,   // Starting position (pixels from bottom)
+      MAX_ALTITUDE: 340,  // Max position (pixels from bottom)
+      PRICE_UPDATE_INTERVAL: 100,
       TRADE_POLL_INTERVAL: 1000,
       LARGE_BUY_THRESHOLD: 0.5,
       WHALE_BUY_THRESHOLD: 2,
@@ -722,12 +888,21 @@
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       renderMilestoneMarkers();
+      renderAltitudeMarkers();
 
       // Start tracking and simulation
       updateMarketCap();
       setInterval(updateMarketCap, 2000);
       setTimeout(simulateBuy, 1000);
     });
+
+    function renderAltitudeMarkers() {
+      const container = document.getElementById('altitude-markers');
+      const altitudes = ['0', '10K', '20K', '30K', '40K', '50K'];
+      container.innerHTML = altitudes.map((alt, i) => `
+        <div class="altitude-marker" data-altitude="${i * 10000}">${alt} ft</div>
+      `).join('');
+    }
 
     function renderMilestoneMarkers() {
       const container = document.getElementById('milestone-markers');
@@ -775,7 +950,6 @@
       if (marketCap >= maxMilestone) {
         progress = 100;
       } else {
-        // Find which segment we're in
         for (let i = 0; i < MILESTONES.length; i++) {
           if (marketCap < MILESTONES[i]) {
             const prevMilestone = i === 0 ? 0 : MILESTONES[i - 1];
@@ -791,7 +965,7 @@
       document.getElementById('milestone-fill').style.width = `${Math.min(progress, 100)}%`;
     }
 
-    // Try multiple WebSocket sources for live trades
+    // WebSocket sources
     let wsRetries = 0;
     const WS_SOURCES = [
       {
@@ -804,12 +978,6 @@
           }
           return null;
         }
-      },
-      {
-        name: 'PumpFun',
-        url: 'wss://pump.fun/socket.io/?EIO=4&transport=websocket',
-        subscribe: () => null, // Different protocol
-        parse: () => null
       }
     ];
 
@@ -838,7 +1006,6 @@
           try {
             const data = JSON.parse(event.data);
 
-            // Log all messages for debugging
             if (data.txType || data.type) {
               console.log(`${source.name}:`, data.txType || data.type, data);
             }
@@ -862,7 +1029,6 @@
           setConnectionStatus(false);
           wsRetries++;
 
-          // Try next source after 3 failures
           if (wsRetries >= 3) {
             currentSourceIndex = (currentSourceIndex + 1) % WS_SOURCES.length;
             wsRetries = 0;
@@ -882,11 +1048,11 @@
       }
     }
 
-    // Simple buy simulation every 3 seconds (only when CA is set)
+    // Simple buy simulation (only when CA is set)
     function simulateBuy() {
-      if (!TOKEN_ADDRESS) return; // Don't simulate if no CA
+      if (!TOKEN_ADDRESS) return;
 
-      const solAmount = 0.1 + Math.random() * 2; // Random 0.1 to 2.1 SOL
+      const solAmount = 0.1 + Math.random() * 2;
       const wallet = Math.random().toString(36).slice(2, 8) + '...';
 
       console.log('Buy:', solAmount.toFixed(3), 'SOL');
@@ -897,7 +1063,6 @@
       });
     }
 
-    // Run simulation every 3 seconds
     setInterval(simulateBuy, 3000);
 
     function setConnectionStatus(connected, sourceName = '') {
@@ -929,7 +1094,7 @@
       console.log('Adding to table:', solAmount, sizeClass, typeName);
       addToTable(buy, solAmount, sizeClass, typeName);
       showBuyPopup(solAmount, sizeClass);
-      spawnFish(sizeClass);
+      boostFly(sizeClass);
 
       updateMarketCap();
     }
@@ -943,7 +1108,6 @@
         return;
       }
 
-      // Remove empty row if exists
       const emptyRow = tbody.querySelector('.empty-row');
       if (emptyRow) emptyRow.remove();
 
@@ -962,7 +1126,6 @@
       tbody.insertBefore(row, tbody.firstChild);
       console.log('Row added! Total rows:', tbody.children.length);
 
-      // Keep only last 15 rows
       while (tbody.children.length > 15) {
         tbody.removeChild(tbody.lastChild);
       }
@@ -972,107 +1135,62 @@
       const popup = document.createElement('div');
       popup.className = `buy-popup ${sizeClass}`;
       popup.textContent = `+${solAmount.toFixed(3)} SOL`;
-      const penguin = document.getElementById('penguin');
-      const rect = penguin.getBoundingClientRect();
+      const fly = document.getElementById('fly');
+      const rect = fly.getBoundingClientRect();
       popup.style.left = `${rect.left + rect.width / 2 + (Math.random() - 0.5) * 100}px`;
       popup.style.top = `${rect.top + rect.height / 2}px`;
       document.body.appendChild(popup);
       setTimeout(() => popup.remove(), 2000);
     }
 
-    function spawnFish(sizeClass) {
-      const penguin = document.getElementById('penguin');
-      const rect = penguin.getBoundingClientRect();
+    function boostFly(sizeClass) {
+      const fly = document.getElementById('fly');
+      const flyWrapper = document.getElementById('fly-wrapper');
+      const rect = fly.getBoundingClientRect();
 
-      // Penguin mouth position
-      const mouthX = rect.left + rect.width / 2;
-      const mouthY = rect.top + rect.height * 0.38;
+      // Boost animation
+      fly.classList.remove('boosting');
+      void fly.offsetWidth;
+      fly.classList.add('boosting');
 
-      // Random starting position (from left or right side)
-      const fromLeft = Math.random() > 0.5;
-      const startX = fromLeft ? -60 : window.innerWidth + 60;
-      const startY = mouthY + (Math.random() - 0.5) * 60;
+      // Speed lines effect
+      spawnSpeedLines(rect.left + rect.width / 2, rect.top + rect.height / 2, sizeClass);
 
-      const fish = document.createElement('div');
-      fish.className = `fish ${sizeClass}`;
-
-      // Fish colors based on size
-      let fishColor = '#6bcb77'; // green for normal
-      if (sizeClass === 'large') fishColor = '#ffd700'; // gold
-      if (sizeClass === 'whale') fishColor = '#ff6b6b'; // red
-
-      // Fish SVG (pointing towards penguin)
-      const direction = fromLeft ? 1 : -1;
-      fish.innerHTML = `
-        <svg viewBox="0 0 50 30" style="transform: scaleX(${direction})">
-          <ellipse cx="20" cy="15" rx="18" ry="10" fill="${fishColor}"/>
-          <polygon points="38,15 50,5 50,25" fill="${fishColor}"/>
-          <circle cx="10" cy="12" r="3" fill="white"/>
-          <circle cx="9" cy="12" r="1.5" fill="#1a1a2e"/>
-          <ellipse cx="20" cy="15" rx="12" ry="6" fill="${fishColor}" opacity="0.7"/>
-        </svg>
-      `;
-
-      fish.style.cssText = `
-        position: fixed;
-        left: ${startX}px;
-        top: ${startY}px;
-        pointer-events: none;
-        z-index: 150;
-        transition: none;
-      `;
-
-      document.body.appendChild(fish);
-
-      // Animate fish swimming to penguin mouth
-      const duration = 800;
-      const startTime = performance.now();
-
-      function animateFish(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Eased progress
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        // Calculate position
-        const currentX = startX + (mouthX - startX) * eased;
-        const currentY = startY + (mouthY - startY) * eased + Math.sin(progress * Math.PI * 3) * 15;
-
-        // Scale down as it approaches
-        const scale = 1 - (progress * 0.7);
-
-        fish.style.left = `${currentX}px`;
-        fish.style.top = `${currentY}px`;
-        fish.style.transform = `scale(${scale}) rotate(${Math.sin(progress * Math.PI * 4) * 10}deg)`;
-        fish.style.opacity = progress > 0.85 ? 1 - ((progress - 0.85) / 0.15) : 1;
-
-        if (progress < 1) {
-          requestAnimationFrame(animateFish);
-        } else {
-          fish.remove();
-        }
+      // Screen shake for whale buys
+      if (sizeClass === 'whale') {
+        document.body.classList.add('screen-shake');
+        setTimeout(() => document.body.classList.remove('screen-shake'), 500);
       }
 
-      requestAnimationFrame(animateFish);
-
-      // Penguin chomps when fish arrives
       setTimeout(() => {
-        penguin.classList.remove('chomp');
-        void penguin.offsetWidth;
-        penguin.classList.add('chomp');
-      }, duration - 150);
+        fly.classList.remove('boosting');
+      }, 600);
     }
 
-    function formatTime(timestamp) {
-      const diff = Math.floor((Date.now() - timestamp) / 1000);
-      if (diff < 60) return `${diff}s ago`;
-      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-      return `${Math.floor(diff / 3600)}h ago`;
+    function spawnSpeedLines(x, y, sizeClass) {
+      const lineCount = sizeClass === 'whale' ? 12 : sizeClass === 'large' ? 8 : 5;
+
+      for (let i = 0; i < lineCount; i++) {
+        const line = document.createElement('div');
+        line.className = 'speed-line';
+
+        const offsetX = (Math.random() - 0.5) * 200;
+        const height = 30 + Math.random() * 50;
+
+        line.style.cssText = `
+          left: ${x + offsetX}px;
+          top: ${y}px;
+          height: ${height}px;
+          animation: speedLine ${0.3 + Math.random() * 0.3}s ease-out forwards;
+          animation-delay: ${Math.random() * 0.1}s;
+        `;
+
+        document.body.appendChild(line);
+        setTimeout(() => line.remove(), 600);
+      }
     }
 
     async function updateMarketCap() {
-      // If no CA set, keep at 0
       if (!TOKEN_ADDRESS) {
         currentMarketCap = 0;
         updateUI();
@@ -1101,11 +1219,30 @@
     }
 
     function updateUI() {
-      // Update penguin size based on milestones
-      const size = calculateSize(currentMarketCap);
-      const penguin = document.getElementById('penguin');
-      penguin.style.width = `${size}px`;
-      penguin.style.height = `${size}px`;
+      // Calculate altitude based on market cap
+      const altitude = calculateAltitude(currentMarketCap);
+      const flyWrapper = document.getElementById('fly-wrapper');
+      flyWrapper.style.bottom = `${altitude}px`;
+
+      // Update altitude fill bar
+      const maxMilestone = MILESTONES[MILESTONES.length - 1];
+      const altitudePercent = Math.min((currentMarketCap / maxMilestone) * 100, 100);
+      document.getElementById('altitude-fill').style.height = `${altitudePercent}%`;
+
+      // Update altitude display
+      const displayAltitude = Math.floor((currentMarketCap / maxMilestone) * MAX_ALTITUDE);
+      document.getElementById('altitude-display').innerHTML = `Altitude: <span>${formatNumber(displayAltitude)} ft</span>`;
+
+      // Update altitude markers
+      const altMarkers = document.querySelectorAll('.altitude-marker');
+      altMarkers.forEach((marker, i) => {
+        const markerAlt = i * 10000;
+        const markerMC = (markerAlt / MAX_ALTITUDE) * maxMilestone;
+        marker.classList.remove('reached', 'current');
+        if (currentMarketCap >= markerMC) {
+          marker.classList.add('reached');
+        }
+      });
 
       // Update market cap display
       const marketCapEl = document.getElementById('market-cap');
@@ -1116,19 +1253,19 @@
       updateMilestoneMarkers(currentMarketCap);
     }
 
-    function calculateSize(marketCap) {
-      if (marketCap <= 0) return CONFIG.BASE_SIZE;
+    function calculateAltitude(marketCap) {
+      if (marketCap <= 0) return CONFIG.MIN_ALTITUDE;
 
       const maxMilestone = MILESTONES[MILESTONES.length - 1];
       const minCap = 1000;
 
-      // Logarithmic scaling between min and max milestone
+      // Logarithmic scaling
       const logMin = Math.log10(minCap);
       const logMax = Math.log10(maxMilestone);
       const logCurrent = Math.log10(Math.max(marketCap, minCap));
 
       const progress = Math.min((logCurrent - logMin) / (logMax - logMin), 1);
-      return CONFIG.BASE_SIZE + (CONFIG.MAX_SIZE - CONFIG.BASE_SIZE) * progress;
+      return CONFIG.MIN_ALTITUDE + (CONFIG.MAX_ALTITUDE - CONFIG.MIN_ALTITUDE) * progress;
     }
 
     function checkMilestones(marketCap) {
@@ -1142,8 +1279,8 @@
     }
 
     function celebrate(milestone) {
-      const penguin = document.getElementById('penguin');
-      penguin.classList.add('celebrate');
+      const fly = document.getElementById('fly');
+      fly.classList.add('celebrate');
 
       const popup = document.getElementById('milestone-popup');
       popup.textContent = `$${formatNumber(milestone)}!`;
@@ -1152,13 +1289,13 @@
       spawnConfetti();
 
       setTimeout(() => {
-        penguin.classList.remove('celebrate');
+        fly.classList.remove('celebrate');
         popup.classList.remove('show');
       }, 3000);
     }
 
     function spawnConfetti() {
-      const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bd6', '#00ff88'];
+      const colors = ['#00ff88', '#88ffaa', '#aaffcc', '#ffd700', '#ff6b6b', '#88aaff'];
       for (let i = 0; i < 60; i++) {
         const confetti = document.createElement('div');
         confetti.className = 'confetti';
@@ -1175,10 +1312,10 @@
     function formatNumber(num) {
       if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
       if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-      return num.toFixed(2);
+      return num.toFixed(0);
     }
 
-    document.getElementById('penguin').addEventListener('click', updateMarketCap);
+    document.getElementById('fly').addEventListener('click', updateMarketCap);
   </script>
 </body>
 </html>
