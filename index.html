@@ -105,10 +105,73 @@
     .subtitle {
       font-size: 1.2rem;
       opacity: 0.9;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
       color: #88ffaa;
       font-weight: 600;
       letter-spacing: 2px;
+    }
+
+    .ca-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      position: relative;
+    }
+
+    .ca-container:hover {
+      background: rgba(0, 255, 136, 0.15);
+      border-color: rgba(0, 255, 136, 0.6);
+    }
+
+    .ca-label {
+      font-weight: 700;
+      color: #88ffaa;
+      font-size: 0.9rem;
+    }
+
+    .ca-address {
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #ffffff;
+      opacity: 0.9;
+      word-break: break-all;
+    }
+
+    .copy-icon {
+      font-size: 1rem;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .ca-container:hover .copy-icon {
+      opacity: 1;
+    }
+
+    .copy-tooltip {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00ff88;
+      color: #000;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .copy-tooltip.show {
+      opacity: 1;
     }
 
     #fly-container {
@@ -706,6 +769,12 @@
   <div class="content">
     <h1 id="token-name">$WTF</h1>
     <p class="subtitle">WATCH THIS FLY</p>
+    <div class="ca-container" onclick="copyCA()">
+      <span class="ca-label">CA:</span>
+      <span class="ca-address" id="ca-address">3BXYc6QrU67wK5zxEDb6f5sY18WTCvNQWecyyKFXXJ98</span>
+      <span class="copy-icon">📋</span>
+      <span class="copy-tooltip" id="copy-tooltip">Copied!</span>
+    </div>
 
     <div id="fly-container">
       <div class="altitude-track">
@@ -1316,6 +1385,15 @@
     }
 
     document.getElementById('fly').addEventListener('click', updateMarketCap);
+
+    function copyCA() {
+      const ca = document.getElementById('ca-address').textContent;
+      navigator.clipboard.writeText(ca).then(() => {
+        const tooltip = document.getElementById('copy-tooltip');
+        tooltip.classList.add('show');
+        setTimeout(() => tooltip.classList.remove('show'), 1500);
+      });
+    }
   </script>
 </body>
 </html>
