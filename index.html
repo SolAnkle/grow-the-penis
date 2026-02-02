@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WTF - Watch This Fly</title>
+  <title>GTP- GROW THE PENIS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 30%, #2a4a6a 60%, #4a8a6a 100%);
+      background: linear-gradient(180deg, #1a0a00 0%, #3d1a00 30%, #6b2d00 60%, #a04500 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -36,12 +36,12 @@
       height: 100%;
       pointer-events: none;
       background: linear-gradient(180deg,
-        #0a0a20 0%,
-        #1a2a4a 20%,
-        #3a5a7a 40%,
-        #5a9aca 60%,
-        #8acaea 80%,
-        #aaeaaa 100%);
+        #1a0500 0%,
+        #3d1500 20%,
+        #6b3000 40%,
+        #a05000 60%,
+        #cc7020 80%,
+        #ff9040 100%);
       z-index: -1;
     }
 
@@ -76,9 +76,9 @@
       bottom: 0;
       width: 120%;
       height: 80px;
-      background: linear-gradient(180deg, #3a6a4a 0%, #2a5a3a 50%, #1a4a2a 100%);
+      background: linear-gradient(180deg, #8b4513 0%, #6b3010 50%, #4a2008 100%);
       border-radius: 50% 50% 0 0;
-      box-shadow: 0 -10px 40px rgba(0, 100, 50, 0.3);
+      box-shadow: 0 -10px 40px rgba(139, 69, 19, 0.3);
     }
 
     .content {
@@ -95,18 +95,15 @@
       font-family: 'Fredoka One', cursive;
       font-size: 3.5rem;
       margin-bottom: 5px;
-      text-shadow: 0 4px 20px rgba(0, 200, 100, 0.5);
-      background: linear-gradient(90deg, #00ff88, #88ffaa, #00ff88);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      text-shadow: 0 4px 20px rgba(255, 255, 255, 0.5);
+      color: #ffffff;
     }
 
     .subtitle {
       font-size: 1.2rem;
       opacity: 0.9;
       margin-bottom: 10px;
-      color: #88ffaa;
+      color: #ff9944;
       font-weight: 600;
       letter-spacing: 2px;
     }
@@ -184,9 +181,9 @@
       perspective: 1000px;
     }
 
-    .altitude-track {
+    .inches-track {
       position: absolute;
-      left: 50px;
+      left: 30px;
       top: 0;
       bottom: 40px;
       width: 4px;
@@ -194,19 +191,19 @@
       border-radius: 2px;
     }
 
-    .altitude-fill {
+    .inches-fill {
       position: absolute;
       bottom: 0;
       width: 100%;
-      background: linear-gradient(180deg, #00ff88, #88ffaa, #aaffcc);
+      background: linear-gradient(180deg, #ff6600, #ff9944, #ffcc88);
       border-radius: 2px;
       transition: height 0.8s ease-out;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+      box-shadow: 0 0 15px rgba(255, 102, 0, 0.6);
     }
 
-    .altitude-markers {
+    .inches-markers {
       position: absolute;
-      left: 60px;
+      left: 40px;
       top: 0;
       bottom: 40px;
       display: flex;
@@ -214,20 +211,20 @@
       justify-content: space-between;
     }
 
-    .altitude-marker {
+    .inch-marker {
       font-size: 0.7rem;
       opacity: 0.6;
       color: #aaffcc;
       transition: all 0.3s;
     }
 
-    .altitude-marker.reached {
+    .inch-marker.reached {
       opacity: 1;
-      color: #00ff88;
+      color: #ff6600;
       font-weight: 700;
     }
 
-    .altitude-marker.current {
+    .inch-marker.current {
       opacity: 1;
       color: #ffd700;
       font-weight: 700;
@@ -237,7 +234,8 @@
     #fly-wrapper {
       position: absolute;
       bottom: 40px;
-      transition: bottom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: bottom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s ease-out;
+      transform-origin: center bottom;
     }
 
     #fly {
@@ -285,10 +283,10 @@
 
     .milestone-fill {
       height: 100%;
-      background: linear-gradient(90deg, #00ff88, #88ffaa, #ffd700);
+      background: linear-gradient(90deg, #ff6600, #ff9944, #ffd700);
       border-radius: 6px;
       transition: width 0.8s ease-out;
-      box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+      box-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
     }
 
     .milestone-markers {
@@ -309,8 +307,8 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: rgba(0, 255, 136, 0.3);
-      border: 3px solid rgba(0, 255, 136, 0.5);
+      background: rgba(255, 102, 0, 0.3);
+      border: 3px solid rgba(255, 102, 0, 0.5);
       margin-bottom: 8px;
       transition: all 0.3s ease;
       position: relative;
@@ -318,9 +316,9 @@
     }
 
     .milestone-dot.reached {
-      background: #00ff88;
-      border-color: #00ff88;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+      background: #ff6600;
+      border-color: #ff6600;
+      box-shadow: 0 0 15px rgba(255, 102, 0, 0.8);
     }
 
     .milestone-dot.current {
@@ -345,7 +343,7 @@
 
     .milestone-marker.reached .milestone-label {
       opacity: 1;
-      color: #00ff88;
+      color: #ff6600;
     }
 
     .milestone-marker.current .milestone-label {
@@ -356,11 +354,11 @@
 
     .stats-container {
       margin-top: 30px;
-      background: rgba(0, 100, 50, 0.2);
+      background: rgba(100, 50, 0, 0.2);
       backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 25px 40px;
-      border: 1px solid rgba(0, 255, 136, 0.3);
+      border: 1px solid rgba(255, 150, 50, 0.3);
       text-align: center;
       box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
@@ -368,7 +366,7 @@
     .market-cap {
       font-size: 2.8rem;
       font-weight: 700;
-      background: linear-gradient(90deg, #00ff88, #88ffaa, #00ff88);
+      background: linear-gradient(90deg, #ff6600, #ff9944, #ff6600);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -380,13 +378,13 @@
       letter-spacing: 2px;
       opacity: 0.7;
       margin-bottom: 5px;
-      color: #aaffcc;
+      color: #ffcc88;
     }
 
     .altitude-label {
       margin-top: 10px;
       font-size: 1.1rem;
-      color: #88ffaa;
+      color: #ff9944;
     }
 
     .altitude-label span {
@@ -398,12 +396,40 @@
       margin-top: 15px;
       font-size: 0.9rem;
       opacity: 0.8;
-      color: #aaffcc;
+      color: #ffcc88;
     }
 
     .next-milestone span {
-      color: #00ff88;
+      color: #ff6600;
       font-weight: 700;
+    }
+
+    .info-box {
+      margin-top: 20px;
+      background: rgba(100, 50, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px 30px;
+      border: 1px solid rgba(255, 150, 50, 0.3);
+      text-align: left;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #ffffff;
+    }
+
+    .size-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .size-list li {
+      padding: 5px 0;
+    }
+
+    .size-list strong {
+      color: #ff9944;
     }
 
     .milestone-popup {
@@ -484,8 +510,8 @@
       position: fixed;
       font-family: 'Fredoka One', cursive;
       font-size: 2rem;
-      color: #00ff88;
-      text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+      color: #ff6600;
+      text-shadow: 0 0 20px rgba(255, 102, 0, 0.8);
       pointer-events: none;
       z-index: 200;
       animation: popUp 2s ease-out forwards;
@@ -531,7 +557,7 @@
       font-size: 0.85rem;
       opacity: 0.8;
       z-index: 50;
-      color: #aaffcc;
+      color: #ffcc88;
     }
 
     .status-dot {
@@ -542,7 +568,7 @@
     }
 
     .status-dot.connected {
-      background: #00ff88;
+      background: #ff6600;
     }
 
     .loading {
@@ -554,11 +580,11 @@
       margin-top: 30px;
       width: 100%;
       max-width: 650px;
-      background: rgba(0, 100, 50, 0.15);
+      background: rgba(100, 50, 0, 0.15);
       backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 20px;
-      border: 1px solid rgba(0, 255, 136, 0.3);
+      border: 1px solid rgba(255, 150, 50, 0.3);
       box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
 
@@ -575,14 +601,14 @@
     .live-dot {
       width: 10px;
       height: 10px;
-      background: #00ff88;
+      background: #ff6600;
       border-radius: 50%;
       animation: pulse 1.5s infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
-      50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(255, 102, 0, 0); }
     }
 
     .buys-table {
@@ -609,7 +635,7 @@
     }
 
     .buys-table tbody tr:hover {
-      background: rgba(0, 255, 136, 0.1);
+      background: rgba(255, 102, 0, 0.1);
     }
 
     .buys-table tbody tr.new-row {
@@ -617,7 +643,7 @@
     }
 
     @keyframes rowFlash {
-      0% { background: rgba(0, 255, 136, 0.4); }
+      0% { background: rgba(255, 102, 0, 0.4); }
       100% { background: transparent; }
     }
 
@@ -646,7 +672,7 @@
 
     .buys-table .sol-amount {
       font-weight: 700;
-      color: #00ff88;
+      color: #ff6600;
     }
 
     .buys-table .sol-amount.large {
@@ -670,8 +696,8 @@
     }
 
     .buys-table .buy-type.normal {
-      background: rgba(0, 255, 136, 0.2);
-      color: #00ff88;
+      background: rgba(255, 102, 0, 0.2);
+      color: #ff6600;
     }
 
     .buys-table .buy-type.large {
@@ -743,7 +769,7 @@
     .speed-line {
       position: fixed;
       width: 3px;
-      background: linear-gradient(180deg, transparent, #00ff88, transparent);
+      background: linear-gradient(180deg, transparent, #ff6600, transparent);
       pointer-events: none;
       z-index: 5;
       opacity: 0;
@@ -767,121 +793,35 @@
   <div class="ground"></div>
 
   <div class="content">
-    <h1 id="token-name">$WTF</h1>
-    <p class="subtitle">WATCH THIS FLY</p>
-    <div class="ca-container" onclick="copyCA()">
+    <h1 id="token-name">$GTW</h1>
+    <p class="subtitle">GROW THE PENIS</p>
+    <div class="ca-container">
       <span class="ca-label">CA:</span>
-      <span class="ca-address" id="ca-address">3BXYc6QrU67wK5zxEDb6f5sY18WTCvNQWecyyKFXXJ98</span>
-      <span class="copy-icon">📋</span>
-      <span class="copy-tooltip" id="copy-tooltip">Copied!</span>
+      <span class="ca-address" id="ca-address">Coming Soon</span>
+    </div>
+
+    <div class="info-box">
+      <ul class="size-list">
+        <li><strong>1–3 inches:</strong> Micro</li>
+        <li><strong>3–4 inches:</strong> Compact</li>
+        <li><strong>4–5 inches:</strong> Average</li>
+        <li><strong>5–6 inches:</strong> Goldilocks</li>
+        <li><strong>6–7 inches:</strong> Above-average</li>
+        <li><strong>7–8 inches:</strong> Hung</li>
+        <li><strong>8–9 inches:</strong> Anaconda</li>
+        <li><strong>9+ inches:</strong> Mythical</li>
+      </ul>
     </div>
 
     <div id="fly-container">
-      <div class="altitude-track">
-        <div id="altitude-fill" class="altitude-fill" style="height: 0%"></div>
+      <div class="inches-track">
+        <div id="inches-fill" class="inches-fill" style="height: 0%"></div>
       </div>
-      <div class="altitude-markers" id="altitude-markers">
+      <div class="inches-markers" id="inches-markers">
         <!-- Generated by JS -->
       </div>
-
       <div id="fly-wrapper">
-        <svg id="fly" viewBox="0 0 100 100">
-          <defs>
-            <!-- Body gradient -->
-            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#4a4a5a"/>
-              <stop offset="30%" style="stop-color:#3a3a4a"/>
-              <stop offset="70%" style="stop-color:#2a2a3a"/>
-              <stop offset="100%" style="stop-color:#1a1a2a"/>
-            </linearGradient>
-            <!-- Wing gradient -->
-            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:rgba(200,220,255,0.7)"/>
-              <stop offset="50%" style="stop-color:rgba(150,180,220,0.5)"/>
-              <stop offset="100%" style="stop-color:rgba(100,140,200,0.3)"/>
-            </linearGradient>
-            <!-- Eye gradient -->
-            <radialGradient id="eyeGrad" cx="30%" cy="30%">
-              <stop offset="0%" style="stop-color:#ff4444"/>
-              <stop offset="50%" style="stop-color:#cc0000"/>
-              <stop offset="100%" style="stop-color:#880000"/>
-            </radialGradient>
-            <!-- Highlight -->
-            <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" style="stop-color:white;stop-opacity:0.4"/>
-              <stop offset="100%" style="stop-color:white;stop-opacity:0"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Wings (behind body) -->
-          <g id="wings">
-            <!-- Left wing -->
-            <ellipse id="left-wing" cx="30" cy="35" rx="28" ry="12" fill="url(#wingGrad)" stroke="rgba(150,180,220,0.6)" stroke-width="1">
-              <animate attributeName="ry" values="12;8;12" dur="0.08s" repeatCount="indefinite"/>
-            </ellipse>
-            <!-- Right wing -->
-            <ellipse id="right-wing" cx="70" cy="35" rx="28" ry="12" fill="url(#wingGrad)" stroke="rgba(150,180,220,0.6)" stroke-width="1">
-              <animate attributeName="ry" values="12;8;12" dur="0.08s" repeatCount="indefinite"/>
-            </ellipse>
-            <!-- Wing veins -->
-            <path d="M 10 35 Q 30 30 45 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
-            <path d="M 15 35 Q 30 40 42 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
-            <path d="M 55 35 Q 70 30 90 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
-            <path d="M 58 35 Q 70 40 85 35" stroke="rgba(100,140,200,0.3)" stroke-width="0.5" fill="none"/>
-          </g>
-
-          <!-- Body segments -->
-          <!-- Abdomen -->
-          <ellipse cx="50" cy="70" rx="18" ry="22" fill="url(#bodyGrad)"/>
-          <ellipse cx="50" cy="70" rx="14" ry="18" fill="#3a3a4a" opacity="0.5"/>
-          <!-- Abdomen stripes -->
-          <path d="M 35 62 Q 50 58 65 62" stroke="#2a2a3a" stroke-width="2" fill="none"/>
-          <path d="M 34 70 Q 50 66 66 70" stroke="#2a2a3a" stroke-width="2" fill="none"/>
-          <path d="M 35 78 Q 50 74 65 78" stroke="#2a2a3a" stroke-width="2" fill="none"/>
-
-          <!-- Thorax -->
-          <ellipse cx="50" cy="45" rx="16" ry="14" fill="url(#bodyGrad)"/>
-          <ellipse cx="45" cy="40" rx="6" ry="4" fill="url(#shineGrad)" opacity="0.4"/>
-
-          <!-- Head -->
-          <circle cx="50" cy="28" r="14" fill="url(#bodyGrad)"/>
-
-          <!-- Compound eyes -->
-          <ellipse cx="40" cy="24" rx="10" ry="11" fill="url(#eyeGrad)"/>
-          <ellipse cx="60" cy="24" rx="10" ry="11" fill="url(#eyeGrad)"/>
-          <!-- Eye highlights -->
-          <ellipse cx="36" cy="20" rx="4" ry="3" fill="white" opacity="0.6"/>
-          <ellipse cx="56" cy="20" rx="4" ry="3" fill="white" opacity="0.6"/>
-          <!-- Eye facets pattern -->
-          <circle cx="38" cy="26" r="1.5" fill="rgba(0,0,0,0.3)"/>
-          <circle cx="42" cy="24" r="1.5" fill="rgba(0,0,0,0.3)"/>
-          <circle cx="40" cy="28" r="1.5" fill="rgba(0,0,0,0.3)"/>
-          <circle cx="58" cy="26" r="1.5" fill="rgba(0,0,0,0.3)"/>
-          <circle cx="62" cy="24" r="1.5" fill="rgba(0,0,0,0.3)"/>
-          <circle cx="60" cy="28" r="1.5" fill="rgba(0,0,0,0.3)"/>
-
-          <!-- Antennae -->
-          <path d="M 44 16 Q 40 8 38 4" stroke="#3a3a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M 56 16 Q 60 8 62 4" stroke="#3a3a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <circle cx="38" cy="4" r="2" fill="#3a3a4a"/>
-          <circle cx="62" cy="4" r="2" fill="#3a3a4a"/>
-
-          <!-- Proboscis -->
-          <path d="M 50 35 Q 50 42 50 45" stroke="#2a2a3a" stroke-width="2" fill="none"/>
-
-          <!-- Legs -->
-          <g id="legs" stroke="#3a3a4a" stroke-width="1.5" fill="none">
-            <!-- Front legs -->
-            <path d="M 38 50 Q 25 55 20 65"/>
-            <path d="M 62 50 Q 75 55 80 65"/>
-            <!-- Middle legs -->
-            <path d="M 36 55 Q 20 62 15 75"/>
-            <path d="M 64 55 Q 80 62 85 75"/>
-            <!-- Back legs -->
-            <path d="M 38 65 Q 22 75 18 88"/>
-            <path d="M 62 65 Q 78 75 82 88"/>
-          </g>
-        </svg>
+        <img id="fly" src="p.png" alt="mascot">
       </div>
     </div>
 
@@ -898,7 +838,7 @@
     <div class="stats-container">
       <p class="market-cap-label">Market Cap</p>
       <p id="market-cap" class="market-cap loading">$0</p>
-      <p id="altitude-display" class="altitude-label">Altitude: <span>0 ft</span></p>
+      <p id="altitude-display" class="altitude-label">Size: <span>0 in</span></p>
       <p id="next-milestone" class="next-milestone">Next milestone: <span>$25K</span></p>
     </div>
 
@@ -937,7 +877,7 @@
     let TOKEN_ADDRESS = '3BXYc6QrU67wK5zxEDb6f5sY18WTCvNQWecyyKFXXJ98'; // Set your token CA here
 
     const MILESTONES = [10000, 17000, 27000, 50000, 100000, 200000, 500000, 1000000];
-    const MAX_ALTITUDE = 50000; // Max altitude in "feet"
+    const MAX_SIZE = 22; // Max size in inches
 
     const CONFIG = {
       MIN_ALTITUDE: 40,   // Starting position (pixels from bottom)
@@ -957,7 +897,7 @@
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       renderMilestoneMarkers();
-      renderAltitudeMarkers();
+      renderInchesMarkers();
 
       // Start tracking and simulation
       updateMarketCap();
@@ -965,11 +905,14 @@
       setTimeout(simulateBuy, 1000);
     });
 
-    function renderAltitudeMarkers() {
-      const container = document.getElementById('altitude-markers');
-      const altitudes = ['0', '10K', '20K', '30K', '40K', '50K'];
-      container.innerHTML = altitudes.map((alt, i) => `
-        <div class="altitude-marker" data-altitude="${i * 10000}">${alt} ft</div>
+    function renderInchesMarkers() {
+      const container = document.getElementById('inches-markers');
+      const inches = [];
+      for (let i = 0; i <= MAX_SIZE; i += 2) {
+        inches.push(i);
+      }
+      container.innerHTML = inches.map((inch) => `
+        <div class="inch-marker" data-inch="${inch}">${inch}"</div>
       `).join('');
     }
 
@@ -1293,20 +1236,28 @@
       const flyWrapper = document.getElementById('fly-wrapper');
       flyWrapper.style.bottom = `${altitude}px`;
 
-      // Update altitude fill bar
+      // Scale the fly based on market cap (1x to 2x)
+      const maxMilestoneForScale = MILESTONES[MILESTONES.length - 1];
+      const scaleProgress = Math.min(currentMarketCap / maxMilestoneForScale, 1);
+      const minScale = 1;
+      const maxScale = 2;
+      const currentScale = minScale + (scaleProgress * (maxScale - minScale));
+      flyWrapper.style.transform = `scale(${currentScale})`;
+
+      // Update size display in inches
       const maxMilestone = MILESTONES[MILESTONES.length - 1];
-      const altitudePercent = Math.min((currentMarketCap / maxMilestone) * 100, 100);
-      document.getElementById('altitude-fill').style.height = `${altitudePercent}%`;
+      const displaySize = ((currentMarketCap / maxMilestone) * MAX_SIZE).toFixed(1);
+      document.getElementById('altitude-display').innerHTML = `Size: <span>${displaySize}"</span>`;
 
-      // Update altitude display
-      const displayAltitude = Math.floor((currentMarketCap / maxMilestone) * MAX_ALTITUDE);
-      document.getElementById('altitude-display').innerHTML = `Altitude: <span>${formatNumber(displayAltitude)} ft</span>`;
+      // Update inches fill bar
+      const inchesPercent = Math.min((currentMarketCap / maxMilestone) * 100, 100);
+      document.getElementById('inches-fill').style.height = `${inchesPercent}%`;
 
-      // Update altitude markers
-      const altMarkers = document.querySelectorAll('.altitude-marker');
-      altMarkers.forEach((marker, i) => {
-        const markerAlt = i * 10000;
-        const markerMC = (markerAlt / MAX_ALTITUDE) * maxMilestone;
+      // Update inch markers
+      const inchMarkers = document.querySelectorAll('.inch-marker');
+      inchMarkers.forEach((marker) => {
+        const markerInch = parseInt(marker.dataset.inch);
+        const markerMC = (markerInch / MAX_SIZE) * maxMilestone;
         marker.classList.remove('reached', 'current');
         if (currentMarketCap >= markerMC) {
           marker.classList.add('reached');
